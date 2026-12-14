@@ -88,25 +88,28 @@ footer{text-align:center;color:#788478;padding:25px;font-size:12px}
 <script>
 (function(){
   const campos = ['dinheiro','pix','debito','credito'];
+
   function calcular(){
     const total = campos.reduce((s,id)=>{
       return s + (Number(document.getElementById(id).value) || 0);
     },0);
+
     document.getElementById('totalFechamento').textContent =
       total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
   }
+
   campos.forEach(id=>{
     document.getElementById(id).addEventListener('input',calcular);
   });
+
   document.getElementById('dataFechamento').value =
     new Date().toLocaleDateString('en-CA');
 })();
-// Próxima etapa: conectar o fechamento ao Supabase
-  window.salvarFechamento = async function(){
-    alert('Botão funcionando!');
-}
-};
 
+window.salvarFechamento = async function(){
+  alert('Botão funcionando!');
+};
+</script>
 </main>
 <footer>Sertanejo Pet Shop • Sertanejo Controle</footer>
 </body>
