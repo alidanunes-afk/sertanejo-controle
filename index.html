@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sertanejo Controle</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f4;color:#243326}
+header{background:#245c38;color:white;padding:24px 18px}
+header h1{margin:0;font-size:24px}
+header p{margin:7px 0 0;font-size:14px}
+main{padding:16px;max-width:650px;margin:auto}
+h2{font-size:18px;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:16px;border-radius:14px;box-shadow:0 2px 8px #00000010}
+.card small{color:#667366}
+.valor{font-size:22px;font-weight:bold;margin-top:9px}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:10px;padding:14px;background:#286640;color:white;font-size:15px;font-weight:bold}
+button.sec{background:#e4eee6;color:#245c38}
+.nota{background:white;padding:15px;border-radius:12px;margin-top:12px}
+footer{text-align:center;color:#788478;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>Sertanejo Controle 🐾</h1>
+<p>Gestão da Sertanejo Pet Shop</p>
+</header>
+<main>
+<h2>Resumo financeiro</h2>
+<div class="grid">
+<div class="card"><small>Saldo disponível</small><div class="valor">R$ 0,00</div></div>
+<div class="card"><small>Entradas</small><div class="valor">R$ 0,00</div></div>
+<div class="card"><small>Saídas pagas</small><div class="valor">R$ 0,00</div></div>
+<div class="card"><small>Boletos pendentes</small><div class="valor">R$ 0,00</div></div>
+</div>
+<h2>O que deseja registrar?</h2>
+<div class="acoes">
+<button onclick="alert('Cadastro de entrada será ativado na próxima etapa.')">+ Entrada</button>
+<button onclick="alert('Cadastro de saída será ativado na próxima etapa.')">+ Saída</button>
+<button onclick="alert('Cadastro de boleto será ativado na próxima etapa.')">+ Boleto</button>
+<button onclick="alert('Cadastro de nota fiscal será ativado na próxima etapa.')">+ Nota fiscal</button>
+<button class="sec" onclick="alert('Cadastro de bonificação será ativado na próxima etapa.')">+ Bonificação</button>
+<button class="sec" onclick="alert('Cadastro de estoque será ativado na próxima etapa.')">+ Estoque</button>
+</div>
+<div class="nota">
+<strong>📦 Controle de compras e estoque</strong>
+<p>Organize notas fiscais, mercadorias, bonificações e pagamentos dos fornecedores.</p>
+</div>
+</main>
+<footer>Sertanejo Pet Shop • Sertanejo Controle</footer>
+</body>
+</html>
