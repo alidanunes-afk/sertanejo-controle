@@ -18,55 +18,79 @@ h2{font-size:18px;margin:22px 0 12px}
 .card small{color:#667366}
 .valor{font-size:22px;font-weight:bold;margin-top:9px}
 .acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:10px;padding:14px;background:#286640;color:white;font-size:15px;font-weight:bold}
+button{border:0;border-radius:10px;padding:14px;background:#286640;color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button.sec{background:#e4eee6;color:#245c38}
 .nota{background:white;padding:15px;border-radius:12px;margin-top:12px}
 footer{text-align:center;color:#788478;padding:25px;font-size:12px}
+input,textarea{display:block;width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccd5cc;border-radius:8px;font-size:16px;background:white}
+label{font-size:14px;font-weight:bold}
+#telaLogin{max-width:430px;margin:45px auto;padding:20px}
+#painel{display:none}
+#mensagemLogin,#mensagemFechamento{font-size:14px;margin-top:12px}
 </style>
 </head>
 <body>
+
+<section id="telaLogin" class="card">
+  <h1 style="color:#245c38">Sertanejo Controle</h1>
+  <p>Entre para acessar o controle da loja.</p>
+  <form id="formLogin">
+    <label for="emailLogin">E-mail</label>
+    <input id="emailLogin" type="email" autocomplete="username" required>
+    <label for="senhaLogin">Senha</label>
+    <input id="senhaLogin" type="password" autocomplete="current-password" required>
+    <button id="botaoLogin" type="submit" style="width:100%">Entrar</button>
+  </form>
+  <p id="mensagemLogin"></p>
+</section>
+
+<div id="painel">
 <header>
-<h1>Sertanejo Controle 🐾</h1>
-<p>Gestão da Sertanejo Pet Shop</p>
+  <h1>Sertanejo Controle 🐾</h1>
+  <p>Gestão da Sertanejo Pet Shop</p>
+  <button onclick="sairDaConta()" style="margin-top:15px;background:white;color:#245c38">Sair da conta</button>
 </header>
+
 <main>
 <h2>Resumo financeiro</h2>
 <div class="grid">
-<div class="card"><small>Saldo disponível</small><div class="valor">R$ 0,00</div></div>
-<div class="card"><small>Entradas</small><div class="valor">R$ 0,00</div></div>
-<div class="card"><small>Saídas pagas</small><div class="valor">R$ 0,00</div></div>
-<div class="card"><small>Boletos pendentes</small><div class="valor">R$ 0,00</div></div>
+  <div class="card"><small>Saldo disponível</small><div class="valor">R$ 0,00</div></div>
+  <div class="card"><small>Entradas</small><div class="valor">R$ 0,00</div></div>
+  <div class="card"><small>Saídas pagas</small><div class="valor">R$ 0,00</div></div>
+  <div class="card"><small>Boletos pendentes</small><div class="valor">R$ 0,00</div></div>
 </div>
+
 <h2>O que deseja registrar?</h2>
 <div class="acoes">
-<button onclick="alert('Cadastro de entrada será ativado na próxima etapa.')">+ Entrada</button>
-<button onclick="alert('Cadastro de saída será ativado na próxima etapa.')">+ Saída</button>
-<button onclick="alert('Cadastro de boleto será ativado na próxima etapa.')">+ Boleto</button>
-<button onclick="alert('Cadastro de nota fiscal será ativado na próxima etapa.')">+ Nota fiscal</button>
-<button class="sec" onclick="alert('Cadastro de bonificação será ativado na próxima etapa.')">+ Bonificação</button>
-<button class="sec" onclick="alert('Cadastro de estoque será ativado na próxima etapa.')">+ Estoque</button>
+  <button onclick="alert('Cadastro de entrada será ativado na próxima etapa.')">+ Entrada</button>
+  <button onclick="alert('Cadastro de saída será ativado na próxima etapa.')">+ Saída</button>
+  <button onclick="alert('Cadastro de boleto será ativado na próxima etapa.')">+ Boleto</button>
+  <button onclick="alert('Cadastro de nota fiscal será ativado na próxima etapa.')">+ Nota fiscal</button>
+  <button class="sec" onclick="alert('Cadastro de bonificação será ativado na próxima etapa.')">+ Bonificação</button>
+  <button class="sec" onclick="alert('Cadastro de estoque será ativado na próxima etapa.')">+ Estoque</button>
 </div>
+
 <div class="nota">
-<strong>📦 Controle de compras e estoque</strong>
-<p>Organize notas fiscais, mercadorias, bonificações e pagamentos dos fornecedores.</p>
+  <strong>📦 Controle de compras e estoque</strong>
+  <p>Organize notas fiscais, mercadorias, bonificações e pagamentos dos fornecedores.</p>
 </div>
 
 <section class="card" style="margin-top:20px">
   <h2>📅 Fechamento diário</h2>
 
-  <label>Data do fechamento</label>
+  <label for="dataFechamento">Data do fechamento</label>
   <input type="date" id="dataFechamento">
 
-  <label>Dinheiro (R$)</label>
+  <label for="dinheiro">Dinheiro (R$)</label>
   <input type="number" id="dinheiro" min="0" step="0.01" value="0">
 
-  <label>Pix (R$)</label>
+  <label for="pix">Pix (R$)</label>
   <input type="number" id="pix" min="0" step="0.01" value="0">
 
-  <label>Cartão de débito (R$)</label>
+  <label for="debito">Cartão de débito (R$)</label>
   <input type="number" id="debito" min="0" step="0.01" value="0">
 
-  <label>Cartão de crédito (R$)</label>
+  <label for="credito">Cartão de crédito (R$)</label>
   <input type="number" id="credito" min="0" step="0.01" value="0">
 
   <div style="background:#e8f5e9;padding:15px;border-radius:10px;margin-top:15px">
@@ -74,55 +98,159 @@ footer{text-align:center;color:#788478;padding:25px;font-size:12px}
     <div id="totalFechamento" style="font-size:26px;font-weight:bold">R$ 0,00</div>
   </div>
 
-  <label>Observações</label>
+  <label for="observacao">Observações</label>
   <textarea id="observacao" placeholder="Observações do dia"></textarea>
 
-  <p style="font-size:13px;color:#667366">
-    Nesta primeira versão, o total é calculado na tela. O salvamento será ativado na próxima etapa.
-  </p>
-  <button type="button" onclick="salvarFechamento()" style="width:100%;margin-top:12px;background:#245c38;color:white">
-  Salvar fechamento diário
-</button>
+  <button type="button" id="botaoSalvar" onclick="salvarFechamento()" style="width:100%;margin-top:12px">
+    Salvar fechamento diário
+  </button>
+  <p id="mensagemFechamento"></p>
 </section>
-
-<script>
-(function(){
-  const campos = ['dinheiro','pix','debito','credito'];
-
-  function calcular(){
-    const total = campos.reduce((s,id)=>{
-      return s + (Number(document.getElementById(id).value) || 0);
-    },0);
-
-    document.getElementById('totalFechamento').textContent =
-      total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-  }
-
-  campos.forEach(id=>{
-    document.getElementById(id).addEventListener('input',calcular);
-  });
-
-  document.getElementById('dataFechamento').value =
-    new Date().toLocaleDateString('en-CA');
-})();
-
-window.salvarFechamento = async function(){
-  alert('Botão funcionando!');
-};
-</script>
 </main>
 <footer>Sertanejo Pet Shop • Sertanejo Controle</footer>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = 'https://yjlkqiktvxflywssgztx.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Pyt8TOtrWyDWV5hK3SOmaA_gUfSvsTt';
 
-window.supabaseClient = window.supabase.createClient(
+const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+const telaLogin = document.getElementById('telaLogin');
+const painel = document.getElementById('painel');
+const mensagemLogin = document.getElementById('mensagemLogin');
+
+function mostrarAcesso(session) {
+  telaLogin.style.display = session ? 'none' : 'block';
+  painel.style.display = session ? 'block' : 'none';
+}
+
+document.getElementById('formLogin').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const botao = document.getElementById('botaoLogin');
+  botao.disabled = true;
+  botao.textContent = 'Entrando...';
+  mensagemLogin.textContent = '';
+
+  const email = document.getElementById('emailLogin').value.trim();
+  const senha = document.getElementById('senhaLogin').value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password: senha
+  });
+
+  botao.disabled = false;
+  botao.textContent = 'Entrar';
+
+  if (error) {
+    mensagemLogin.textContent = 'Não foi possível entrar. Confira o e-mail e a senha.';
+    return;
+  }
+
+  mostrarAcesso(data.session);
+});
+
+window.sairDaConta = async function() {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) {
+    alert('Não foi possível sair da conta. Tente novamente.');
+  }
+};
+
+const campos = ['dinheiro','pix','debito','credito'];
+
+function calcular() {
+  const total = campos.reduce((s,id) => {
+    return s + (Number(document.getElementById(id).value) || 0);
+  }, 0);
+
+  document.getElementById('totalFechamento').textContent =
+    total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+}
+
+campos.forEach(id => {
+  document.getElementById(id).addEventListener('input', calcular);
+});
+
+document.getElementById('dataFechamento').value =
+  new Date().toLocaleDateString('en-CA');
+
+window.salvarFechamento = async function() {
+  const mensagem = document.getElementById('mensagemFechamento');
+  const botao = document.getElementById('botaoSalvar');
+
+  mensagem.textContent = '';
+
+  const { data: sessaoData, error: sessaoErro } =
+    await supabaseClient.auth.getSession();
+
+  if (sessaoErro || !sessaoData.session) {
+    mostrarAcesso(null);
+    mensagemLogin.textContent = 'Entre novamente para continuar.';
+    return;
+  }
+
+  const data = document.getElementById('dataFechamento').value;
+
+  if (!data) {
+    mensagem.textContent = 'Informe a data do fechamento.';
+    return;
+  }
+
+  const valores = {};
+  for (const id of campos) {
+    valores[id] = Number(document.getElementById(id).value) || 0;
+    if (!Number.isFinite(valores[id]) || valores[id] < 0) {
+      mensagem.textContent = 'Confira os valores informados.';
+      return;
+    }
+  }
+
+  botao.disabled = true;
+  botao.textContent = 'Salvando...';
+
+  const registro = {
+    closing_date: data,
+    cash_amount: valores.dinheiro,
+    pix_amount: valores.pix,
+    debit_amount: valores.debito,
+    credit_amount: valores.credito,
+    notes: document.getElementById('observacao').value.trim()
+  };
+
+  const { error } = await supabaseClient
+    .from('daily_closings')
+    .upsert(registro, { onConflict: 'user_id,closing_date' });
+
+  botao.disabled = false;
+  botao.textContent = 'Salvar fechamento diário';
+
+  if (error) {
+    mensagem.textContent = 'Erro ao salvar: ' + error.message;
+    return;
+  }
+
+  mensagem.textContent = 'Fechamento salvo com sucesso!';
+};
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  mostrarAcesso(session);
+});
+
+supabaseClient.auth.getSession().then(({data, error}) => {
+  if (error) {
+    mostrarAcesso(null);
+    mensagemLogin.textContent = 'Não foi possível verificar o acesso. Atualize a página.';
+    return;
+  }
+  mostrarAcesso(data.session);
+});
 </script>
 </body>
-</html>  
-
-
+</html>
