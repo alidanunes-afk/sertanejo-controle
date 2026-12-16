@@ -20,91 +20,108 @@ h2{font-size:18px;margin:22px 0 12px}
 .acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 button{border:0;border-radius:10px;padding:14px;background:#286640;color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button.sec{background:#e4eee6;color:#245c38}
+button:disabled{opacity:.6}
 .nota{background:white;padding:15px;border-radius:12px;margin-top:12px}
 footer{text-align:center;color:#788478;padding:25px;font-size:12px}
 input,textarea{display:block;width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccd5cc;border-radius:8px;font-size:16px;background:white}
 label{font-size:14px;font-weight:bold}
 #telaLogin{max-width:430px;margin:45px auto;padding:20px}
 #painel{display:none}
-#mensagemLogin,#mensagemFechamento{font-size:14px;margin-top:12px}
+#mensagemLogin,#mensagemFechamento,#mensagemHistorico{font-size:14px;margin-top:12px}
+.registro{border-bottom:1px solid #e2e8e2;padding:12px 0}
+.registro:last-child{border-bottom:0}
+.registro strong{display:block;margin-bottom:5px}
 </style>
 </head>
 <body>
 
 <section id="telaLogin" class="card">
-  <h1 style="color:#245c38">Sertanejo Controle</h1>
-  <p>Entre para acessar o controle da loja.</p>
-  <form id="formLogin">
-    <label for="emailLogin">E-mail</label>
-    <input id="emailLogin" type="email" autocomplete="username" required>
-    <label for="senhaLogin">Senha</label>
-    <input id="senhaLogin" type="password" autocomplete="current-password" required>
-    <button id="botaoLogin" type="submit" style="width:100%">Entrar</button>
-  </form>
-  <p id="mensagemLogin"></p>
+<h1 style="color:#245c38">Sertanejo Controle</h1>
+<p>Entre para acessar o controle da loja.</p>
+<form id="formLogin">
+<label for="emailLogin">E-mail</label>
+<input id="emailLogin" type="email" autocomplete="username" required>
+<label for="senhaLogin">Senha</label>
+<input id="senhaLogin" type="password" autocomplete="current-password" required>
+<button id="botaoLogin" type="submit" style="width:100%">Entrar</button>
+</form>
+<p id="mensagemLogin"></p>
 </section>
 
 <div id="painel">
 <header>
-  <h1>Sertanejo Controle 🐾</h1>
-  <p>Gestão da Sertanejo Pet Shop</p>
-  <button onclick="sairDaConta()" style="margin-top:15px;background:white;color:#245c38">Sair da conta</button>
+<h1>Sertanejo Controle 🐾</h1>
+<p>Gestão da Sertanejo Pet Shop</p>
+<button onclick="sairDaConta()" style="margin-top:15px;background:white;color:#245c38">Sair da conta</button>
 </header>
 
 <main>
 <h2>Resumo financeiro</h2>
 <div class="grid">
-  <div class="card"><small>Saldo disponível</small><div class="valor">R$ 0,00</div></div>
-  <div class="card"><small>Entradas</small><div class="valor">R$ 0,00</div></div>
-  <div class="card"><small>Saídas pagas</small><div class="valor">R$ 0,00</div></div>
-  <div class="card"><small>Boletos pendentes</small><div class="valor">R$ 0,00</div></div>
+<div class="card"><small>Saldo disponível</small><div class="valor">R$ 0,00</div></div>
+<div class="card"><small>Entradas</small><div class="valor" id="totalMesResumo">R$ 0,00</div></div>
+<div class="card"><small>Saídas pagas</small><div class="valor">R$ 0,00</div></div>
+<div class="card"><small>Boletos pendentes</small><div class="valor">R$ 0,00</div></div>
 </div>
 
 <h2>O que deseja registrar?</h2>
 <div class="acoes">
-  <button onclick="alert('Cadastro de entrada será ativado na próxima etapa.')">+ Entrada</button>
-  <button onclick="alert('Cadastro de saída será ativado na próxima etapa.')">+ Saída</button>
-  <button onclick="alert('Cadastro de boleto será ativado na próxima etapa.')">+ Boleto</button>
-  <button onclick="alert('Cadastro de nota fiscal será ativado na próxima etapa.')">+ Nota fiscal</button>
-  <button class="sec" onclick="alert('Cadastro de bonificação será ativado na próxima etapa.')">+ Bonificação</button>
-  <button class="sec" onclick="alert('Cadastro de estoque será ativado na próxima etapa.')">+ Estoque</button>
+<button onclick="alert('Cadastro de entrada será ativado na próxima etapa.')">+ Entrada</button>
+<button onclick="alert('Cadastro de saída será ativado na próxima etapa.')">+ Saída</button>
+<button onclick="alert('Cadastro de boleto será ativado na próxima etapa.')">+ Boleto</button>
+<button onclick="alert('Cadastro de nota fiscal será ativado na próxima etapa.')">+ Nota fiscal</button>
+<button class="sec" onclick="alert('Cadastro de bonificação será ativado na próxima etapa.')">+ Bonificação</button>
+<button class="sec" onclick="alert('Cadastro de estoque será ativado na próxima etapa.')">+ Estoque</button>
 </div>
 
 <div class="nota">
-  <strong>📦 Controle de compras e estoque</strong>
-  <p>Organize notas fiscais, mercadorias, bonificações e pagamentos dos fornecedores.</p>
+<strong>📦 Controle de compras e estoque</strong>
+<p>Organize notas fiscais, mercadorias, bonificações e pagamentos dos fornecedores.</p>
 </div>
 
 <section class="card" style="margin-top:20px">
-  <h2>📅 Fechamento diário</h2>
+<h2>📅 Fechamento diário</h2>
 
-  <label for="dataFechamento">Data do fechamento</label>
-  <input type="date" id="dataFechamento">
+<label for="dataFechamento">Data do fechamento</label>
+<input type="date" id="dataFechamento">
 
-  <label for="dinheiro">Dinheiro (R$)</label>
-  <input type="number" id="dinheiro" min="0" step="0.01" value="0">
+<label for="dinheiro">Dinheiro (R$)</label>
+<input type="number" id="dinheiro" min="0" step="0.01" value="0">
 
-  <label for="pix">Pix (R$)</label>
-  <input type="number" id="pix" min="0" step="0.01" value="0">
+<label for="pix">Pix (R$)</label>
+<input type="number" id="pix" min="0" step="0.01" value="0">
 
-  <label for="debito">Cartão de débito (R$)</label>
-  <input type="number" id="debito" min="0" step="0.01" value="0">
+<label for="debito">Cartão de débito (R$)</label>
+<input type="number" id="debito" min="0" step="0.01" value="0">
 
-  <label for="credito">Cartão de crédito (R$)</label>
-  <input type="number" id="credito" min="0" step="0.01" value="0">
+<label for="credito">Cartão de crédito (R$)</label>
+<input type="number" id="credito" min="0" step="0.01" value="0">
 
-  <div style="background:#e8f5e9;padding:15px;border-radius:10px;margin-top:15px">
-    <small>Total vendido no dia</small>
-    <div id="totalFechamento" style="font-size:26px;font-weight:bold">R$ 0,00</div>
-  </div>
+<div style="background:#e8f5e9;padding:15px;border-radius:10px;margin-top:15px">
+<small>Total vendido no dia</small>
+<div id="totalFechamento" style="font-size:26px;font-weight:bold">R$ 0,00</div>
+</div>
 
-  <label for="observacao">Observações</label>
-  <textarea id="observacao" placeholder="Observações do dia"></textarea>
+<label for="observacao">Observações</label>
+<textarea id="observacao" placeholder="Observações do dia"></textarea>
 
-  <button type="button" id="botaoSalvar" onclick="salvarFechamento()" style="width:100%;margin-top:12px">
-    Salvar fechamento diário
-  </button>
-  <p id="mensagemFechamento"></p>
+<button type="button" id="botaoSalvar" onclick="salvarFechamento()" style="width:100%;margin-top:12px">
+Salvar fechamento diário
+</button>
+<p id="mensagemFechamento"></p>
+</section>
+
+<section class="card" style="margin-top:20px">
+<h2>📊 Histórico de fechamentos</h2>
+<label for="mesHistorico">Escolha o mês</label>
+<input type="month" id="mesHistorico">
+<div style="background:#e8f5e9;padding:15px;border-radius:10px;margin:12px 0">
+<small>Total recebido no mês</small>
+<div id="totalHistorico" style="font-size:25px;font-weight:bold">R$ 0,00</div>
+</div>
+<button type="button" onclick="carregarHistorico()" style="width:100%">Consultar mês</button>
+<p id="mensagemHistorico"></p>
+<div id="listaHistorico"></div>
 </section>
 </main>
 <footer>Sertanejo Pet Shop • Sertanejo Controle</footer>
@@ -131,7 +148,6 @@ function mostrarAcesso(session) {
 
 document.getElementById('formLogin').addEventListener('submit', async function(e) {
   e.preventDefault();
-
   const botao = document.getElementById('botaoLogin');
   botao.disabled = true;
   botao.textContent = 'Entrando...';
@@ -140,25 +156,26 @@ document.getElementById('formLogin').addEventListener('submit', async function(e
   const email = document.getElementById('emailLogin').value.trim();
   const senha = document.getElementById('senhaLogin').value;
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
+  const {data,error} = await supabaseClient.auth.signInWithPassword({
     email,
-    password: senha
+    password:senha
   });
 
   botao.disabled = false;
   botao.textContent = 'Entrar';
 
-  if (error) {
+  if(error) {
     mensagemLogin.textContent = 'Não foi possível entrar. Confira o e-mail e a senha.';
     return;
   }
 
   mostrarAcesso(data.session);
+  carregarHistorico();
 });
 
 window.sairDaConta = async function() {
-  const { error } = await supabaseClient.auth.signOut();
-  if (error) {
+  const {error} = await supabaseClient.auth.signOut();
+  if(error) {
     alert('Não foi possível sair da conta. Tente novamente.');
   }
 };
@@ -168,45 +185,49 @@ const campos = ['dinheiro','pix','debito','credito'];
 function calcular() {
   const total = campos.reduce((s,id) => {
     return s + (Number(document.getElementById(id).value) || 0);
-  }, 0);
+  },0);
 
   document.getElementById('totalFechamento').textContent =
     total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 }
 
 campos.forEach(id => {
-  document.getElementById(id).addEventListener('input', calcular);
+  document.getElementById(id).addEventListener('input',calcular);
 });
 
-document.getElementById('dataFechamento').value =
-  new Date().toLocaleDateString('en-CA');
+function dataHoje() {
+  const agora = new Date();
+  const ano = agora.getFullYear();
+  const mes = String(agora.getMonth()+1).padStart(2,'0');
+  const dia = String(agora.getDate()).padStart(2,'0');
+  return `${ano}-${mes}-${dia}`;
+}
+
+document.getElementById('dataFechamento').value = dataHoje();
+document.getElementById('mesHistorico').value = dataHoje().slice(0,7);
 
 window.salvarFechamento = async function() {
   const mensagem = document.getElementById('mensagemFechamento');
   const botao = document.getElementById('botaoSalvar');
-
   mensagem.textContent = '';
 
-  const { data: sessaoData, error: sessaoErro } =
-    await supabaseClient.auth.getSession();
-
-  if (sessaoErro || !sessaoData.session) {
+  const {data:sessaoData} = await supabaseClient.auth.getSession();
+  if(!sessaoData.session) {
     mostrarAcesso(null);
     mensagemLogin.textContent = 'Entre novamente para continuar.';
     return;
   }
 
   const data = document.getElementById('dataFechamento').value;
-
-  if (!data) {
+  if(!data) {
     mensagem.textContent = 'Informe a data do fechamento.';
     return;
   }
 
   const valores = {};
-  for (const id of campos) {
+  for(const id of campos) {
     valores[id] = Number(document.getElementById(id).value) || 0;
-    if (!Number.isFinite(valores[id]) || valores[id] < 0) {
+    if(!Number.isFinite(valores[id]) || valores[id] < 0) {
       mensagem.textContent = 'Confira os valores informados.';
       return;
     }
@@ -216,40 +237,130 @@ window.salvarFechamento = async function() {
   botao.textContent = 'Salvando...';
 
   const registro = {
-    closing_date: data,
-    cash_amount: valores.dinheiro,
-    pix_amount: valores.pix,
-    debit_amount: valores.debito,
-    credit_amount: valores.credito,
-    notes: document.getElementById('observacao').value.trim()
+    closing_date:data,
+    cash_amount:valores.dinheiro,
+    pix_amount:valores.pix,
+    debit_amount:valores.debito,
+    credit_amount:valores.credito,
+    notes:document.getElementById('observacao').value.trim()
   };
 
-  const { error } = await supabaseClient
+  const {error} = await supabaseClient
     .from('daily_closings')
-    .upsert(registro, { onConflict: 'user_id,closing_date' });
+    .upsert(registro,{onConflict:'user_id,closing_date'});
 
   botao.disabled = false;
   botao.textContent = 'Salvar fechamento diário';
 
-  if (error) {
-    mensagem.textContent = 'Erro ao salvar: ' + error.message;
+  if(error) {
+    mensagem.textContent = 'Erro ao salvar: '+error.message;
     return;
   }
 
   mensagem.textContent = 'Fechamento salvo com sucesso!';
+  await carregarHistorico();
 };
 
-supabaseClient.auth.onAuthStateChange((_event, session) => {
+window.carregarHistorico = async function() {
+  const mensagem = document.getElementById('mensagemHistorico');
+  const lista = document.getElementById('listaHistorico');
+  const totalElemento = document.getElementById('totalHistorico');
+  mensagem.textContent = 'Carregando...';
+  lista.replaceChildren();
+
+  const mes = document.getElementById('mesHistorico').value;
+  if(!mes) {
+    mensagem.textContent = 'Escolha um mês.';
+    return;
+  }
+
+  const inicio = mes+'-01';
+  const partes = mes.split('-').map(Number);
+  const proximoMes = new Date(partes[0],partes[1],1);
+  const fim = `${proximoMes.getFullYear()}-${String(proximoMes.getMonth()+1).padStart(2,'0')}-01`;
+
+  const {data,error} = await supabaseClient
+    .from('daily_closings')
+    .select('closing_date,cash_amount,pix_amount,debit_amount,credit_amount,notes')
+    .gte('closing_date',inicio)
+    .lt('closing_date',fim)
+    .order('closing_date',{ascending:false});
+
+  if(error) {
+    mensagem.textContent = 'Erro ao consultar: '+error.message;
+    return;
+  }
+
+  let totalMes = 0;
+
+  if(!data || data.length === 0) {
+    totalElemento.textContent = 'R$ 0,00';
+    mensagem.textContent = 'Nenhum fechamento registrado neste mês.';
+    document.getElementById('totalMesResumo').textContent = 'R$ 0,00';
+    return;
+  }
+
+  mensagem.textContent = data.length+' fechamento(s) encontrado(s).';
+
+  data.forEach(item => {
+    const dinheiro = Number(item.cash_amount) || 0;
+    const pix = Number(item.pix_amount) || 0;
+    const debito = Number(item.debit_amount) || 0;
+    const credito = Number(item.credit_amount) || 0;
+    const total = dinheiro+pix+debito+credito;
+    totalMes += total;
+
+    const registro = document.createElement('div');
+    registro.className = 'registro';
+
+    const titulo = document.createElement('strong');
+    const [ano,mesDia,dia] = item.closing_date.split('-');
+    titulo.textContent = `${dia}/${mesDia}/${ano}`;
+
+    const valores = document.createElement('div');
+    valores.textContent =
+      `Dinheiro: ${formatar(dinheiro)} | Pix: ${formatar(pix)} | Débito: ${formatar(debito)} | Crédito: ${formatar(credito)}`;
+
+    const totalTexto = document.createElement('strong');
+    totalTexto.textContent = 'Total: '+formatar(total);
+
+    registro.append(titulo,valores,totalTexto);
+
+    if(item.notes) {
+      const obs = document.createElement('div');
+      obs.textContent = 'Observação: '+item.notes;
+      registro.append(obs);
+    }
+
+    lista.append(registro);
+  });
+
+  totalElemento.textContent = formatar(totalMes);
+  document.getElementById('totalMesResumo').textContent = formatar(totalMes);
+};
+
+function formatar(valor) {
+  return Number(valor).toLocaleString('pt-BR',{
+    style:'currency',
+    currency:'BRL'
+  });
+}
+
+supabaseClient.auth.onAuthStateChange((evento,session) => {
   mostrarAcesso(session);
+  if(evento === 'SIGNED_IN') {
+    setTimeout(() => carregarHistorico(),0);
+  }
 });
 
-supabaseClient.auth.getSession().then(({data, error}) => {
-  if (error) {
+supabaseClient.auth.getSession().then(({data,error}) => {
+  if(error) {
     mostrarAcesso(null);
     mensagemLogin.textContent = 'Não foi possível verificar o acesso. Atualize a página.';
     return;
   }
   mostrarAcesso(data.session);
+  if(data.session) carregarHistorico();
 });
 </script>
 </body>
