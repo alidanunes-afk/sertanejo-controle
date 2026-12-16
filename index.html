@@ -3,365 +3,682 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sertanejo Controle</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7f4;color:#243326}
-header{background:#245c38;color:white;padding:24px 18px}
-header h1{margin:0;font-size:24px}
-header p{margin:7px 0 0;font-size:14px}
-main{padding:16px;max-width:650px;margin:auto}
-h2{font-size:18px;margin:22px 0 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;padding:16px;border-radius:14px;box-shadow:0 2px 8px #00000010}
-.card small{color:#667366}
-.valor{font-size:22px;font-weight:bold;margin-top:9px}
-.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:10px;padding:14px;background:#286640;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+body{margin:0;background:#f4f7f3;color:#263629;font-family:Arial,sans-serif}
+header{background:#245c38;color:white;padding:18px}
+header h1{margin:0;font-size:23px}
+header p{margin:6px 0}
+main{max-width:750px;margin:auto;padding:14px}
+section{background:white;padding:16px;border-radius:13px;margin-bottom:15px;box-shadow:0 2px 7px #0001}
+h2{font-size:19px;margin:5px 0 15px}
+h3{font-size:16px}
+label{display:block;font-size:13px;font-weight:bold;margin-top:11px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5cc;border-radius:8px;font-size:16px;margin-top:5px;background:white}
+button{border:0;border-radius:9px;padding:12px;background:#286640;color:white;font-size:14px;font-weight:bold;cursor:pointer}
 button.sec{background:#e4eee6;color:#245c38}
-button:disabled{opacity:.6}
-.nota{background:white;padding:15px;border-radius:12px;margin-top:12px}
-footer{text-align:center;color:#788478;padding:25px;font-size:12px}
-input,textarea{display:block;width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccd5cc;border-radius:8px;font-size:16px;background:white}
-label{font-size:14px;font-weight:bold}
-#telaLogin{max-width:430px;margin:45px auto;padding:20px}
-#painel{display:none}
-#mensagemLogin,#mensagemFechamento,#mensagemHistorico{font-size:14px;margin-top:12px}
-.registro{border-bottom:1px solid #e2e8e2;padding:12px 0}
-.registro:last-child{border-bottom:0}
-.registro strong{display:block;margin-bottom:5px}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#f1f6f0;padding:12px;border-radius:9px}
+.valor{font-size:20px;font-weight:bold;margin-top:7px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+.menu button{padding:12px 5px;font-size:12px}
+.pagina{display:none}
+.pagina.ativa{display:block}
+.msg{font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+.item{padding:12px 0;border-bottom:1px solid #e5eae5;font-size:14px}
+.item:last-child{border:0}
+.pequeno{font-size:12px;color:#647365}
+#telaLogin{max-width:430px;margin:40px auto}
+footer{text-align:center;padding:20px;color:#777;font-size:12px}
 </style>
 </head>
 <body>
 
-<section id="telaLogin" class="card">
-<h1 style="color:#245c38">Sertanejo Controle</h1>
-<p>Entre para acessar o controle da loja.</p>
+<section id="telaLogin">
+<h1>Sertanejo Controle 🐾</h1>
+<p>Entre com seu e-mail e senha.</p>
 <form id="formLogin">
-<label for="emailLogin">E-mail</label>
-<input id="emailLogin" type="email" autocomplete="username" required>
-<label for="senhaLogin">Senha</label>
-<input id="senhaLogin" type="password" autocomplete="current-password" required>
-<button id="botaoLogin" type="submit" style="width:100%">Entrar</button>
+<label>E-mail</label>
+<input id="emailLogin" type="email" required autocomplete="username">
+<label>Senha</label>
+<input id="senhaLogin" type="password" required autocomplete="current-password">
+<button style="width:100%;margin-top:15px">Entrar</button>
 </form>
-<p id="mensagemLogin"></p>
+<p id="msgLogin" class="msg"></p>
 </section>
 
-<div id="painel">
+<div id="painel" style="display:none">
 <header>
 <h1>Sertanejo Controle 🐾</h1>
 <p>Gestão da Sertanejo Pet Shop</p>
-<button onclick="sairDaConta()" style="margin-top:15px;background:white;color:#245c38">Sair da conta</button>
+<button class="sec" onclick="sair()">Sair da conta</button>
 </header>
 
 <main>
-<h2>Resumo financeiro</h2>
+<nav class="menu">
+<button onclick="abrir('inicio')">Início</button>
+<button onclick="abrir('fornecedores')">Fornecedores</button>
+<button onclick="abrir('produtos')">Produtos</button>
+<button onclick="abrir('compras')">Compras</button>
+<button onclick="abrir('estoque')">Estoque</button>
+<button onclick="abrir('boletos')">Boletos</button>
+<button onclick="abrir('caixa')">Fechamento</button>
+<button onclick="abrir('inventario')">Inventário</button>
+<button onclick="abrir('financeiro')">Financeiro</button>
+</nav>
+
+<section id="inicio" class="pagina ativa">
+<h2>Resumo da loja</h2>
 <div class="grid">
-<div class="card"><small>Saldo disponível</small><div class="valor">R$ 0,00</div></div>
-<div class="card"><small>Entradas</small><div class="valor" id="totalMesResumo">R$ 0,00</div></div>
-<div class="card"><small>Saídas pagas</small><div class="valor">R$ 0,00</div></div>
-<div class="card"><small>Boletos pendentes</small><div class="valor">R$ 0,00</div></div>
+<div class="card"><small>Entradas do mês</small><div class="valor" id="resEntradas">R$ 0,00</div></div>
+<div class="card"><small>Saídas registradas</small><div class="valor" id="resSaidas">R$ 0,00</div></div>
+<div class="card"><small>Boletos em aberto</small><div class="valor" id="resBoletos">R$ 0,00</div></div>
+<div class="card"><small>Produtos cadastrados</small><div class="valor" id="resProdutos">0</div></div>
 </div>
-
-<h2>O que deseja registrar?</h2>
-<div class="acoes">
-<button onclick="alert('Cadastro de entrada será ativado na próxima etapa.')">+ Entrada</button>
-<button onclick="alert('Cadastro de saída será ativado na próxima etapa.')">+ Saída</button>
-<button onclick="alert('Cadastro de boleto será ativado na próxima etapa.')">+ Boleto</button>
-<button onclick="alert('Cadastro de nota fiscal será ativado na próxima etapa.')">+ Nota fiscal</button>
-<button class="sec" onclick="alert('Cadastro de bonificação será ativado na próxima etapa.')">+ Bonificação</button>
-<button class="sec" onclick="alert('Cadastro de estoque será ativado na próxima etapa.')">+ Estoque</button>
-</div>
-
-<div class="nota">
-<strong>📦 Controle de compras e estoque</strong>
-<p>Organize notas fiscais, mercadorias, bonificações e pagamentos dos fornecedores.</p>
-</div>
-
-<section class="card" style="margin-top:20px">
-<h2>📅 Fechamento diário</h2>
-
-<label for="dataFechamento">Data do fechamento</label>
-<input type="date" id="dataFechamento">
-
-<label for="dinheiro">Dinheiro (R$)</label>
-<input type="number" id="dinheiro" min="0" step="0.01" value="0">
-
-<label for="pix">Pix (R$)</label>
-<input type="number" id="pix" min="0" step="0.01" value="0">
-
-<label for="debito">Cartão de débito (R$)</label>
-<input type="number" id="debito" min="0" step="0.01" value="0">
-
-<label for="credito">Cartão de crédito (R$)</label>
-<input type="number" id="credito" min="0" step="0.01" value="0">
-
-<div style="background:#e8f5e9;padding:15px;border-radius:10px;margin-top:15px">
-<small>Total vendido no dia</small>
-<div id="totalFechamento" style="font-size:26px;font-weight:bold">R$ 0,00</div>
-</div>
-
-<label for="observacao">Observações</label>
-<textarea id="observacao" placeholder="Observações do dia"></textarea>
-
-<button type="button" id="botaoSalvar" onclick="salvarFechamento()" style="width:100%;margin-top:12px">
-Salvar fechamento diário
-</button>
-<p id="mensagemFechamento"></p>
+<p class="pequeno">Os valores são calculados com os registros lançados no aplicativo. O lucro depende também do inventário mensal.</p>
+<button style="width:100%" onclick="atualizarTudo()">Atualizar resumo</button>
 </section>
 
-<section class="card" style="margin-top:20px">
-<h2>📊 Histórico de fechamentos</h2>
-<label for="mesHistorico">Escolha o mês</label>
-<input type="month" id="mesHistorico">
-<div style="background:#e8f5e9;padding:15px;border-radius:10px;margin:12px 0">
-<small>Total recebido no mês</small>
-<div id="totalHistorico" style="font-size:25px;font-weight:bold">R$ 0,00</div>
-</div>
-<button type="button" onclick="carregarHistorico()" style="width:100%">Consultar mês</button>
-<p id="mensagemHistorico"></p>
+<section id="fornecedores" class="pagina">
+<h2>Cadastro de fornecedores</h2>
+<form id="formFornecedor">
+<label>Nome do fornecedor *</label>
+<input id="forNome" required>
+<label>CPF ou CNPJ</label>
+<input id="forDoc">
+<label>Telefone</label>
+<input id="forFone">
+<button style="width:100%;margin-top:15px">Salvar fornecedor</button>
+</form>
+<div id="listaFornecedores"></div>
+</section>
+
+<section id="produtos" class="pagina">
+<h2>Cadastro de produtos</h2>
+<form id="formProduto">
+<label>Nome do produto *</label>
+<input id="prodNome" required>
+<label>Código de barras</label>
+<input id="prodCodigo">
+<label>Unidade</label>
+<select id="prodUnidade">
+<option value="un">Unidade</option>
+<option value="kg">Quilo</option>
+<option value="saco">Saco</option>
+<option value="pacote">Pacote</option>
+<option value="litro">Litro</option>
+</select>
+<label>Quantidade inicial</label>
+<input id="prodQtd" type="number" min="0" step="0.001" value="0">
+<label>Custo unitário (R$)</label>
+<input id="prodCusto" type="number" min="0" step="0.01" value="0">
+<label>Preço de venda (R$)</label>
+<input id="prodVenda" type="number" min="0" step="0.01" value="0">
+<button style="width:100%;margin-top:15px">Salvar produto</button>
+</form>
+<div id="listaProdutos"></div>
+</section>
+
+<section id="compras" class="pagina">
+<h2>Registrar compra ou bonificação</h2>
+<form id="formCompra">
+<label>Fornecedor</label>
+<select id="compFornecedor" required></select>
+<label>Tipo</label>
+<select id="compTipo">
+<option value="compra">Compra normal</option>
+<option value="bonificacao">Bonificação gratuita</option>
+</select>
+<label>Número da nota fiscal</label>
+<input id="compNota">
+<label>Data da compra</label>
+<input id="compData" type="date" required>
+<label>Produto</label>
+<select id="compProduto" required></select>
+<label>Descrição do item</label>
+<input id="compDescricao" placeholder="Opcional">
+<label>Quantidade</label>
+<input id="compQtd" type="number" min="0.001" step="0.001" required>
+<label>Custo unitário (R$)</label>
+<input id="compCusto" type="number" min="0" step="0.01" value="0">
+<label>Valor total da compra (R$)</label>
+<input id="compTotal" type="number" min="0" step="0.01" required>
+<label>Observações</label>
+<textarea id="compObs"></textarea>
+<button style="width:100%;margin-top:15px">Registrar compra</button>
+</form>
+<p class="pequeno">A bonificação entra no estoque sem gerar boleto. Confira se o custo informado é zero.</p>
+<div id="listaCompras"></div>
+</section>
+
+<section id="estoque" class="pagina">
+<h2>Movimentação de estoque</h2>
+<form id="formMovimento">
+<label>Produto</label>
+<select id="movProduto" required></select>
+<label>Tipo de movimentação</label>
+<select id="movTipo">
+<option value="entrada">Entrada</option>
+<option value="saida">Saída / perda</option>
+<option value="ajuste">Ajuste de quantidade</option>
+</select>
+<label>Quantidade</label>
+<input id="movQtd" type="number" min="0.001" step="0.001" required>
+<label>Descrição</label>
+<input id="movDesc">
+<label>Data</label>
+<input id="movData" type="date" required>
+<button style="width:100%;margin-top:15px">Registrar movimentação</button>
+</form>
+<h3>Estoque atual</h3>
+<div id="listaEstoque"></div>
+</section>
+
+<section id="boletos" class="pagina">
+<h2>Boletos e parcelas</h2>
+<form id="formParcela">
+<label>Compra relacionada (opcional)</label>
+<select id="parCompra"></select>
+<label>Fornecedor</label>
+<select id="parFornecedor" required></select>
+<label>Descrição</label>
+<input id="parDesc" required placeholder="Ex.: Parcela 1 da nota">
+<label>Valor (R$)</label>
+<input id="parValor" type="number" min="0.01" step="0.01" required>
+<label>Vencimento</label>
+<input id="parVenc" type="date" required>
+<button style="width:100%;margin-top:15px">Cadastrar boleto</button>
+</form>
+<h3>Parcelas em aberto</h3>
+<div id="listaParcelas"></div>
+</section>
+
+<section id="caixa" class="pagina">
+<h2>Fechamento diário</h2>
+<form id="formFechamento">
+<label>Data</label>
+<input id="dataFechamento" type="date" required>
+<label>Dinheiro (R$)</label>
+<input id="dinheiro" type="number" min="0" step="0.01" value="0">
+<label>Pix (R$)</label>
+<input id="pix" type="number" min="0" step="0.01" value="0">
+<label>Cartão de débito (R$)</label>
+<input id="debito" type="number" min="0" step="0.01" value="0">
+<label>Cartão de crédito (R$)</label>
+<input id="credito" type="number" min="0" step="0.01" value="0">
+<div class="card"><small>Total do dia</small><div class="valor" id="totalDia">R$ 0,00</div></div>
+<label>Observações</label>
+<textarea id="obsFechamento"></textarea>
+<button style="width:100%;margin-top:15px">Salvar fechamento</button>
+</form>
+<h3>Histórico do mês</h3>
+<input id="mesHistorico" type="month">
+<button onclick="carregarHistorico()" style="width:100%;margin-top:10px">Consultar mês</button>
+<div class="card" style="margin-top:12px"><small>Total do mês</small><div class="valor" id="totalHistorico">R$ 0,00</div></div>
 <div id="listaHistorico"></div>
 </section>
+
+<section id="inventario" class="pagina">
+<h2>Inventário mensal</h2>
+<p class="pequeno">Conte o estoque de cada produto uma vez por mês. A contagem fica guardada para comparação futura.</p>
+<label>Mês da contagem</label>
+<input id="mesInventario" type="month">
+<label>Produto</label>
+<select id="invProduto"></select>
+<label>Quantidade contada</label>
+<input id="invQtd" type="number" min="0" step="0.001">
+<label>Custo unitário (R$)</label>
+<input id="invCusto" type="number" min="0" step="0.01">
+<label>Observações</label>
+<input id="invObs">
+<button onclick="salvarInventario()" style="width:100%;margin-top:15px">Salvar contagem</button>
+<div id="msgInventario" class="msg"></div>
+<h3>Valor do estoque contado</h3>
+<div class="card"><div class="valor" id="totalInventario">R$ 0,00</div></div>
+<div id="listaInventario"></div>
+</section>
+
+<section id="financeiro" class="pagina">
+<h2>Financeiro e pró-labore</h2>
+<label>Mês de referência</label>
+<input id="mesFinanceiro" type="month">
+<button onclick="carregarFinanceiro()" style="width:100%;margin-top:10px">Calcular mês</button>
+<div class="grid" style="margin-top:12px">
+<div class="card"><small>Vendas registradas</small><div class="valor" id="finVendas">R$ 0,00</div></div>
+<div class="card"><small>Compras registradas</small><div class="valor" id="finCompras">R$ 0,00</div></div>
+<div class="card"><small>Boletos em aberto</small><div class="valor" id="finBoletos">R$ 0,00</div></div>
+<div class="card"><small>Estoque contado</small><div class="valor" id="finEstoque">R$ 0,00</div></div>
+</div>
+<p id="finAviso" class="pequeno"></p>
+<h3>Retirada / pró-labore</h3>
+<form id="formRetirada">
+<label>Valor da retirada (R$)</label>
+<input id="retValor" type="number" min="0.01" step="0.01" required>
+<label>Data</label>
+<input id="retData" type="date" required>
+<label>Descrição</label>
+<input id="retDesc" value="Pró-labore">
+<button style="width:100%;margin-top:12px">Registrar retirada</button>
+</form>
+<div id="listaRetiradas"></div>
+</section>
+
 </main>
 <footer>Sertanejo Pet Shop • Sertanejo Controle</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = 'https://yjlkqiktvxflywssgztx.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_Pyt8TOtrWyDWV5hK3SOmaA_gUfSvsTt';
+const SUPABASE_URL='https://yjlkqiktvxflywssgztx.supabase.co';
+const SUPABASE_KEY='sb_publishable_Pyt8TOtrWyDWV5hK3SOmaA_gUfSvsTt';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const telaLogin = document.getElementById('telaLogin');
-const painel = document.getElementById('painel');
-const mensagemLogin = document.getElementById('mensagemLogin');
-
-function mostrarAcesso(session) {
-  telaLogin.style.display = session ? 'none' : 'block';
-  painel.style.display = session ? 'block' : 'none';
-}
-
-document.getElementById('formLogin').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const botao = document.getElementById('botaoLogin');
-  botao.disabled = true;
-  botao.textContent = 'Entrando...';
-  mensagemLogin.textContent = '';
-
-  const email = document.getElementById('emailLogin').value.trim();
-  const senha = document.getElementById('senhaLogin').value;
-
-  const {data,error} = await supabaseClient.auth.signInWithPassword({
-    email,
-    password:senha
-  });
-
-  botao.disabled = false;
-  botao.textContent = 'Entrar';
-
-  if(error) {
-    mensagemLogin.textContent = 'Não foi possível entrar. Confira o e-mail e a senha.';
-    return;
-  }
-
-  mostrarAcesso(data.session);
-  carregarHistorico();
-});
-
-window.sairDaConta = async function() {
-  const {error} = await supabaseClient.auth.signOut();
-  if(error) {
-    alert('Não foi possível sair da conta. Tente novamente.');
-  }
+const $=id=>document.getElementById(id);
+const dinheiro=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const hoje=()=>{
+ const d=new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 };
-
-const campos = ['dinheiro','pix','debito','credito'];
-
-function calcular() {
-  const total = campos.reduce((s,id) => {
-    return s + (Number(document.getElementById(id).value) || 0);
-  },0);
-
-  document.getElementById('totalFechamento').textContent =
-    total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const mesAtual=()=>hoje().slice(0,7);
+const inicioMes=m=>m+'-01';
+const fimMes=m=>{
+ const [a,b]=m.split('-').map(Number);
+ const d=new Date(a,b,1);
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-01`;
+};
+const mensagem=(id,t)=>$(id).textContent=t;
+const adicionar=(el,txt)=>{
+ const d=document.createElement('div');
+ d.className='item';
+ d.textContent=txt;
+ el.append(d);
+};
+function abrir(id){
+ document.querySelectorAll('.pagina').forEach(x=>x.classList.remove('ativa'));
+ $(id).classList.add('ativa');
+ if(id==='fornecedores')listarFornecedores();
+ if(id==='produtos')listarProdutos();
+ if(id==='compras')listarCompras();
+ if(id==='estoque')listarEstoque();
+ if(id==='boletos')listarParcelas();
+ if(id==='inventario')listarInventario();
+ if(id==='financeiro')carregarFinanceiro();
 }
-
-campos.forEach(id => {
-  document.getElementById(id).addEventListener('input',calcular);
+function exibir(session){
+ $('telaLogin').style.display=session?'none':'block';
+ $('painel').style.display=session?'block':'none';
+}
+async function sessao(){
+ const {data,error}=await db.auth.getSession();
+ if(error){exibir(null);return}
+ exibir(data.session);
+ if(data.session)await atualizarTudo();
+}
+$('formLogin').addEventListener('submit',async e=>{
+ e.preventDefault();
+ mensagem('msgLogin','Entrando...');
+ const {error}=await db.auth.signInWithPassword({
+  email:$('emailLogin').value.trim(),
+  password:$('senhaLogin').value
+ });
+ if(error){mensagem('msgLogin','Não foi possível entrar. Confira o e-mail e a senha.');return}
+ mensagem('msgLogin','');
+ await sessao();
 });
-
-function dataHoje() {
-  const agora = new Date();
-  const ano = agora.getFullYear();
-  const mes = String(agora.getMonth()+1).padStart(2,'0');
-  const dia = String(agora.getDate()).padStart(2,'0');
-  return `${ano}-${mes}-${dia}`;
+window.sair=async()=>{
+ await db.auth.signOut();
+ exibir(null);
+};
+db.auth.onAuthStateChange((evento,session)=>{
+ exibir(session);
+ if(evento==='SIGNED_IN')setTimeout(atualizarTudo,0);
+});
+async function exigirLogin(){
+ const {data}=await db.auth.getSession();
+ if(!data.session){exibir(null);throw Error('Sua sessão terminou. Entre novamente.')}
+ return data.session.user;
 }
-
-document.getElementById('dataFechamento').value = dataHoje();
-document.getElementById('mesHistorico').value = dataHoje().slice(0,7);
-
-window.salvarFechamento = async function() {
-  const mensagem = document.getElementById('mensagemFechamento');
-  const botao = document.getElementById('botaoSalvar');
-  mensagem.textContent = '';
-
-  const {data:sessaoData} = await supabaseClient.auth.getSession();
-  if(!sessaoData.session) {
-    mostrarAcesso(null);
-    mensagemLogin.textContent = 'Entre novamente para continuar.';
-    return;
-  }
-
-  const data = document.getElementById('dataFechamento').value;
-  if(!data) {
-    mensagem.textContent = 'Informe a data do fechamento.';
-    return;
-  }
-
-  const valores = {};
-  for(const id of campos) {
-    valores[id] = Number(document.getElementById(id).value) || 0;
-    if(!Number.isFinite(valores[id]) || valores[id] < 0) {
-      mensagem.textContent = 'Confira os valores informados.';
-      return;
-    }
-  }
-
-  botao.disabled = true;
-  botao.textContent = 'Salvando...';
-
-  const registro = {
-    closing_date:data,
-    cash_amount:valores.dinheiro,
-    pix_amount:valores.pix,
-    debit_amount:valores.debito,
-    credit_amount:valores.credito,
-    notes:document.getElementById('observacao').value.trim()
+async function inserir(tabela,registro){
+ const user=await exigirLogin();
+ registro.owner_id=user.id;
+ const {data,error}=await db.from(tabela).insert(registro).select().single();
+ if(error)throw error;
+ return data;
+}
+async function consultar(tabela,colunas='*'){
+ await exigirLogin();
+ const {data,error}=await db.from(tabela).select(colunas);
+ if(error)throw error;
+ return data||[];
+}
+function erro(id,e){mensagem(id,'Erro: '+(e.message||e))}
+function preencherSelect(id,lista,rotulo){
+ const s=$(id);
+ const anterior=s.value;
+ s.replaceChildren();
+ const op=document.createElement('option');
+ op.value='';op.textContent='Selecione';
+ s.append(op);
+ lista.forEach(x=>{
+  const o=document.createElement('option');
+  o.value=x.id;o.textContent=rotulo(x);
+  s.append(o);
+ });
+ if(lista.some(x=>x.id===anterior))s.value=anterior;
+}
+let fornecedores=[],produtos=[],compras=[],parcelas=[];
+async function atualizarTudo(){
+ try{
+  await Promise.all([
+   listarFornecedores(),listarProdutos(),listarCompras(),
+   listarParcelas(),carregarHistorico(),resumoInicio()
+  ]);
+ }catch(e){console.error(e)}
+}
+$('formFornecedor').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{
+  await inserir('suppliers',{
+   name:$('forNome').value.trim(),
+   document:$('forDoc').value.trim()||null,
+   phone:$('forFone').value.trim()||null
+  });
+  e.target.reset();
+  alert('Fornecedor salvo!');
+  await listarFornecedores();
+ }catch(e){alert('Erro ao salvar fornecedor: '+e.message)}
+});
+async function listarFornecedores(){
+ fornecedores=await consultar('suppliers');
+ $('listaFornecedores').replaceChildren();
+ fornecedores.forEach(x=>adicionar($('listaFornecedores'),x.name+' • '+(x.phone||'Sem telefone')));
+ ['compFornecedor','parFornecedor'].forEach(id=>preencherSelect(id,fornecedores,x=>x.name));
+}
+$('formProduto').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{
+  const p=await inserir('products',{
+   name:$('prodNome').value.trim(),
+   barcode:$('prodCodigo').value.trim()||null,
+   unit:$('prodUnidade').value,
+   quantity:Number($('prodQtd').value)||0,
+   cost_price:Number($('prodCusto').value)||0,
+   sale_price:Number($('prodVenda').value)||0
+  });
+  const q=Number($('prodQtd').value)||0;
+  if(q>0)await inserir('inventory_movements',{
+   product_id:p.id,movement_type:'entrada',
+   quantity:q,description:'Estoque inicial',movement_date:hoje()
+  });
+  e.target.reset();
+  alert('Produto salvo!');
+  await listarProdutos();
+ }catch(e){alert('Erro ao salvar produto: '+e.message)}
+});
+async function listarProdutos(){
+ produtos=await consultar('products');
+ $('listaProdutos').replaceChildren();
+ produtos.forEach(p=>adicionar($('listaProdutos'),
+  `${p.name} • Estoque: ${p.quantity} ${p.unit||''} • Custo: ${dinheiro(p.cost_price)} • Venda: ${dinheiro(p.sale_price)}`));
+ ['compProduto','movProduto','invProduto'].forEach(id=>preencherSelect(id,produtos,x=>x.name));
+ $('resProdutos').textContent=produtos.length;
+}
+$('formCompra').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{
+  const tipo=$('compTipo').value;
+  const produto=produtos.find(p=>p.id===$('compProduto').value);
+  if(!produto)throw Error('Selecione um produto.');
+  const qtd=Number($('compQtd').value);
+  const custo=Number($('compCusto').value)||0;
+  const total=tipo==='bonificacao'?0:Number($('compTotal').value);
+  if(qtd<=0||total<0)throw Error('Confira quantidade e valor.');
+  const compra=await inserir('purchases',{
+   supplier_id:$('compFornecedor').value,
+   invoice_number:$('compNota').value.trim()||null,
+   purchase_type:tipo,
+   purchase_date:$('compData').value,
+   total,
+   notes:$('compObs').value.trim()||null
+  });
+  await inserir('purchase_items',{
+   purchase_id:compra.id,
+   product_id:produto.id,
+   description:$('compDescricao').value.trim()||produto.name,
+   quantity:qtd,unit_cost:custo,total:tipo==='bonificacao'?0:qtd*custo
+  });
+  const novaQtd=Number(produto.quantity||0)+qtd;
+  const {error:erroProduto}=await db.from('products')
+   .update({quantity:novaQtd,cost_price:custo||produto.cost_price})
+   .eq('id',produto.id);
+  if(erroProduto)throw erroProduto;
+  await inserir('inventory_movements',{
+   product_id:produto.id,movement_type:'entrada',
+   quantity:qtd,
+   description:tipo==='bonificacao'?'Bonificação':'Compra '+($('compNota').value||''),
+   movement_date:$('compData').value
+  });
+  e.target.reset();
+  $('compData').value=hoje();
+  alert('Compra registrada e estoque atualizado!');
+  await listarProdutos();await listarCompras();
+ }catch(e){alert('Erro ao registrar compra: '+e.message)}
+});
+async function listarCompras(){
+ compras=await consultar('purchases');
+ $('listaCompras').replaceChildren();
+ compras.slice().reverse().forEach(c=>{
+  const f=fornecedores.find(x=>x.id===c.supplier_id);
+  adicionar($('listaCompras'),
+   `${c.purchase_date} • ${f?.name||'Fornecedor'} • ${c.purchase_type} • ${dinheiro(c.total)}`);
+ });
+ preencherSelect('parCompra',compras,x=>`${x.invoice_number||'Compra'} • ${dinheiro(x.total)}`);
+}
+$('formMovimento').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{
+  const p=produtos.find(x=>x.id===$('movProduto').value);
+  if(!p)throw Error('Selecione um produto.');
+  const tipo=$('movTipo').value,q=Number($('movQtd').value);
+  let nova=Number(p.quantity)||0;
+  if(tipo==='entrada')nova+=q;
+  if(tipo==='saida'){if(q>nova)throw Error('Quantidade maior que o estoque.');nova-=q}
+  if(tipo==='ajuste')nova=q;
+  const {error}=await db.from('products').update({quantity:nova}).eq('id',p.id);
+  if(error)throw error;
+  await inserir('inventory_movements',{
+   product_id:p.id,movement_type:tipo,quantity:q,
+   description:$('movDesc').value.trim()||tipo,
+   movement_date:$('movData').value
+  });
+  e.target.reset();$('movData').value=hoje();
+  alert('Estoque atualizado!');
+  await listarProdutos();await listarEstoque();
+ }catch(e){alert('Erro: '+e.message)}
+});
+async function listarEstoque(){
+ await listarProdutos();
+ $('listaEstoque').replaceChildren();
+ produtos.forEach(p=>adicionar($('listaEstoque'),
+  `${p.name}: ${p.quantity} ${p.unit||''} • Custo total estimado ${dinheiro(Number(p.quantity)*Number(p.cost_price))}`));
+}
+$('formParcela').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{
+  await inserir('installments',{
+   purchase_id:$('parCompra').value||null,
+   supplier_id:$('parFornecedor').value,
+   description:$('parDesc').value.trim(),
+   amount:Number($('parValor').value),
+   due_date:$('parVenc').value,
+   paid:false
+  });
+  e.target.reset();
+  alert('Boleto cadastrado!');
+  await listarParcelas();await resumoInicio();
+ }catch(e){alert('Erro ao cadastrar boleto: '+e.message)}
+});
+async function listarParcelas(){
+ parcelas=await consultar('installments');
+ $('listaParcelas').replaceChildren();
+ parcelas.filter(p=>!p.paid).sort((a,b)=>a.due_date.localeCompare(b.due_date)).forEach(p=>{
+  const f=fornecedores.find(x=>x.id===p.supplier_id);
+  const d=document.createElement('div');d.className='item';
+  const t=document.createElement('div');
+  t.textContent=`${p.description} • ${f?.name||'Fornecedor'} • ${dinheiro(p.amount)} • Vence ${p.due_date}`;
+  const b=document.createElement('button');b.textContent='Marcar como pago';
+  b.style.marginTop='8px';b.onclick=()=>pagarParcela(p);
+  d.append(t,b);$('listaParcelas').append(d);
+ });
+ $('resBoletos').textContent=dinheiro(parcelas.filter(p=>!p.paid).reduce((s,p)=>s+Number(p.amount),0));
+}
+async function pagarParcela(p){
+ if(!confirm('Confirmar pagamento desta parcela?'))return;
+ try{
+  const {error}=await db.from('installments').update({paid:true,paid_at:hoje()}).eq('id',p.id);
+  if(error)throw error;
+  await inserir('cash_movements',{
+   movement_type:'saida',description:'Pagamento: '+p.description,
+   amount:Number(p.amount),movement_date:hoje()
+  });
+  alert('Pagamento registrado!');
+  await listarParcelas();await resumoInicio();
+ }catch(e){alert('Erro no pagamento: '+e.message)}
+}
+$('formFechamento').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{
+  const user=await exigirLogin();
+  const registro={
+   user_id:user.id,closing_date:$('dataFechamento').value,
+   cash_amount:Number($('dinheiro').value)||0,
+   pix_amount:Number($('pix').value)||0,
+   debit_amount:Number($('debito').value)||0,
+   credit_amount:Number($('credito').value)||0,
+   notes:$('obsFechamento').value.trim()
   };
-
-  const {error} = await supabaseClient
-    .from('daily_closings')
-    .upsert(registro,{onConflict:'user_id,closing_date'});
-
-  botao.disabled = false;
-  botao.textContent = 'Salvar fechamento diário';
-
-  if(error) {
-    mensagem.textContent = 'Erro ao salvar: '+error.message;
-    return;
-  }
-
-  mensagem.textContent = 'Fechamento salvo com sucesso!';
-  await carregarHistorico();
-};
-
-window.carregarHistorico = async function() {
-  const mensagem = document.getElementById('mensagemHistorico');
-  const lista = document.getElementById('listaHistorico');
-  const totalElemento = document.getElementById('totalHistorico');
-  mensagem.textContent = 'Carregando...';
-  lista.replaceChildren();
-
-  const mes = document.getElementById('mesHistorico').value;
-  if(!mes) {
-    mensagem.textContent = 'Escolha um mês.';
-    return;
-  }
-
-  const inicio = mes+'-01';
-  const partes = mes.split('-').map(Number);
-  const proximoMes = new Date(partes[0],partes[1],1);
-  const fim = `${proximoMes.getFullYear()}-${String(proximoMes.getMonth()+1).padStart(2,'0')}-01`;
-
-  const {data,error} = await supabaseClient
-    .from('daily_closings')
-    .select('closing_date,cash_amount,pix_amount,debit_amount,credit_amount,notes')
-    .gte('closing_date',inicio)
-    .lt('closing_date',fim)
-    .order('closing_date',{ascending:false});
-
-  if(error) {
-    mensagem.textContent = 'Erro ao consultar: '+error.message;
-    return;
-  }
-
-  let totalMes = 0;
-
-  if(!data || data.length === 0) {
-    totalElemento.textContent = 'R$ 0,00';
-    mensagem.textContent = 'Nenhum fechamento registrado neste mês.';
-    document.getElementById('totalMesResumo').textContent = 'R$ 0,00';
-    return;
-  }
-
-  mensagem.textContent = data.length+' fechamento(s) encontrado(s).';
-
-  data.forEach(item => {
-    const dinheiro = Number(item.cash_amount) || 0;
-    const pix = Number(item.pix_amount) || 0;
-    const debito = Number(item.debit_amount) || 0;
-    const credito = Number(item.credit_amount) || 0;
-    const total = dinheiro+pix+debito+credito;
-    totalMes += total;
-
-    const registro = document.createElement('div');
-    registro.className = 'registro';
-
-    const titulo = document.createElement('strong');
-    const [ano,mesDia,dia] = item.closing_date.split('-');
-    titulo.textContent = `${dia}/${mesDia}/${ano}`;
-
-    const valores = document.createElement('div');
-    valores.textContent =
-      `Dinheiro: ${formatar(dinheiro)} | Pix: ${formatar(pix)} | Débito: ${formatar(debito)} | Crédito: ${formatar(credito)}`;
-
-    const totalTexto = document.createElement('strong');
-    totalTexto.textContent = 'Total: '+formatar(total);
-
-    registro.append(titulo,valores,totalTexto);
-
-    if(item.notes) {
-      const obs = document.createElement('div');
-      obs.textContent = 'Observação: '+item.notes;
-      registro.append(obs);
-    }
-
-    lista.append(registro);
-  });
-
-  totalElemento.textContent = formatar(totalMes);
-  document.getElementById('totalMesResumo').textContent = formatar(totalMes);
-};
-
-function formatar(valor) {
-  return Number(valor).toLocaleString('pt-BR',{
-    style:'currency',
-    currency:'BRL'
-  });
+  const {error}=await db.from('daily_closings').upsert(registro,{onConflict:'user_id,closing_date'});
+  if(error)throw error;
+  alert('Fechamento salvo!');
+  await carregarHistorico();await resumoInicio();
+ }catch(e){alert('Erro ao salvar: '+e.message)}
+});
+function totalDia(){
+ return ['dinheiro','pix','debito','credito'].reduce((s,id)=>s+(Number($(id).value)||0),0);
 }
-
-supabaseClient.auth.onAuthStateChange((evento,session) => {
-  mostrarAcesso(session);
-  if(evento === 'SIGNED_IN') {
-    setTimeout(() => carregarHistorico(),0);
-  }
+['dinheiro','pix','debito','credito'].forEach(id=>$(id).addEventListener('input',()=>{
+ $('totalDia').textContent=dinheiro(totalDia());
+}));
+async function carregarHistorico(){
+ const m=$('mesHistorico').value||mesAtual();
+ const {data,error}=await db.from('daily_closings').select('*')
+ .gte('closing_date',inicioMes(m)).lt('closing_date',fimMes(m))
+ .order('closing_date',{ascending:false});
+ if(error){$('listaHistorico').textContent=error.message;return}
+ $('listaHistorico').replaceChildren();
+ let total=0;
+ (data||[]).forEach(x=>{
+  const t=['cash_amount','pix_amount','debit_amount','credit_amount'].reduce((s,k)=>s+Number(x[k]||0),0);
+  total+=t;adicionar($('listaHistorico'),`${x.closing_date} • ${dinheiro(t)} • Dinheiro ${dinheiro(x.cash_amount)} • Pix ${dinheiro(x.pix_amount)} • Débito ${dinheiro(x.debit_amount)} • Crédito ${dinheiro(x.credit_amount)}${x.notes?' • '+x.notes:''}`);
+ });
+ $('totalHistorico').textContent=dinheiro(total);
+}
+window.salvarInventario=async()=>{
+ try{
+  const user=await exigirLogin();
+  const pid=$('invProduto').value;
+  const p=produtos.find(x=>x.id===pid);
+  if(!p)throw Error('Selecione um produto.');
+  const m=$('mesInventario').value;
+  if(!m)throw Error('Selecione o mês.');
+  const quantidade=Number($('invQtd').value);
+  const custo=Number($('invCusto').value)||0;
+  if(quantidade<0||custo<0)throw Error('Confira os valores.');
+  const registro={
+   owner_id:user.id,count_month:inicioMes(m),
+   product_id:pid,quantity:quantidade,unit_cost:custo,
+   notes:$('invObs').value.trim()
+  };
+  const {error}=await db.from('monthly_inventory').upsert(registro,{onConflict:'owner_id,count_month,product_id'});
+  if(error)throw error;
+  mensagem('msgInventario','Contagem salva!');
+  await listarInventario();
+ }catch(e){mensagem('msgInventario','Erro: '+e.message)}
+};
+async function listarInventario(){
+ const m=$('mesInventario').value||mesAtual();
+ const {data,error}=await db.from('monthly_inventory').select('*')
+ .eq('count_month',inicioMes(m));
+ if(error){mensagem('msgInventario',error.message);return}
+ $('listaInventario').replaceChildren();
+ let total=0;
+ (data||[]).forEach(x=>{
+  total+=Number(x.total_cost||0);
+  const p=produtos.find(z=>z.id===x.product_id);
+  adicionar($('listaInventario'),`${p?.name||'Produto'} • ${x.quantity} unidades • ${dinheiro(x.total_cost)}`);
+ });
+ $('totalInventario').textContent=dinheiro(total);
+}
+$('formRetirada').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{
+  await inserir('cash_movements',{
+   movement_type:'saida',
+   description:$('retDesc').value.trim()||'Pró-labore',
+   amount:Number($('retValor').value),
+   movement_date:$('retData').value
+  });
+  e.target.reset();$('retData').value=hoje();
+  alert('Retirada registrada!');
+  await carregarFinanceiro();
+ }catch(e){alert('Erro ao registrar retirada: '+e.message)}
 });
-
-supabaseClient.auth.getSession().then(({data,error}) => {
-  if(error) {
-    mostrarAcesso(null);
-    mensagemLogin.textContent = 'Não foi possível verificar o acesso. Atualize a página.';
-    return;
-  }
-  mostrarAcesso(data.session);
-  if(data.session) carregarHistorico();
-});
+async function resumoInicio(){
+ const m=mesAtual();
+ const [fech,saidas,prods,pars]=await Promise.all([
+  db.from('daily_closings').select('*').gte('closing_date',inicioMes(m)).lt('closing_date',fimMes(m)),
+  db.from('cash_movements').select('*').gte('movement_date',inicioMes(m)).lt('movement_date',fimMes(m)),
+  db.from('products').select('id'),
+  db.from('installments').select('amount,paid').eq('paid',false)
+ ]);
+ if(fech.error||saidas.error||prods.error||pars.error)return;
+ const vendas=(fech.data||[]).reduce((s,x)=>s+['cash_amount','pix_amount','debit_amount','credit_amount'].reduce((a,k)=>a+Number(x[k]||0),0),0);
+ const saida=(saidas.data||[]).filter(x=>x.movement_type==='saida').reduce((s,x)=>s+Number(x.amount),0);
+ $('resEntradas').textContent=dinheiro(vendas);
+ $('resSaidas').textContent=dinheiro(saida);
+ $('resProdutos').textContent=prods.data.length;
+ $('resBoletos').textContent=dinheiro((pars.data||[]).reduce((s,x)=>s+Number(x.amount),0));
+}
+async function carregarFinanceiro(){
+ const m=$('mesFinanceiro').value||mesAtual();
+ const [f,c,p,i]=await Promise.all([
+  db.from('daily_closings').select('*').gte('closing_date',inicioMes(m)).lt('closing_date',fimMes(m)),
+  db.from('purchases').select('*').gte('purchase_date',inicioMes(m)).lt('purchase_date',fimMes(m)),
+  db.from('installments').select('amount,paid,due_date'),
+  db.from('monthly_inventory').select('total_cost').eq('count_month',inicioMes(m))
+ ]);
+ if(f.error||c.error||p.error||i.error){$('finAviso').textContent='Erro ao consultar os dados.';return}
+ const vendas=(f.data||[]).reduce((s,x)=>s+['cash_amount','pix_amount','debit_amount','credit_amount'].reduce((a,k)=>a+Number(x[k]||0),0),0);
+ const compras=(c.data||[]).reduce((s,x)=>s+Number(x.total||0),0);
+ const boletos=(p.data||[]).filter(x=>!x.paid).reduce((s,x)=>s+Number(x.amount),0);
+ const estoque=(i.data||[]).reduce((s,x)=>s+Number(x.total_cost||0),0);
+ $('finVendas').textContent=dinheiro(vendas);
+ $('finCompras').textContent=dinheiro(compras);
+ $('finBoletos').textContent=dinheiro(boletos);
+ $('finEstoque').textContent=dinheiro(estoque);
+ $('finAviso').textContent='Vendas são os fechamentos diários; compras são notas registradas no mês. O lucro real ainda depende de estoque inicial e final, despesas e perdas. Não use a diferença entre vendas e boletos como lucro nem como valor seguro de retirada.';
+}
+$('dataFechamento').value=hoje();
+$('mesHistorico').value=mesAtual();
+$('compData').value=hoje();
+$('movData').value=hoje();
+$('mesInventario').value=mesAtual();
+$('mesFinanceiro').value=mesAtual();
+$('retData').value=hoje();
+sessao();
 </script>
 </body>
 </html>
